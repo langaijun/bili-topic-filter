@@ -1,0 +1,128 @@
+.btf-loader-ghost, .btf-loader-ghost * { opacity: 0 !important; }
+.btf-hidden, .btf-hidden-skel, .btf-loader-hidden { display: none !important; }
+
+.btf-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99990;
+  font: 12px/1.4 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #61666d;
+}
+.btf-panel-hidden { display: none !important; }
+
+.btf-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e3e5e7;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  opacity: 0.75;
+  transition: opacity .15s;
+}
+.btf-bar:hover { opacity: 1; }
+.btf-who {
+  border: none;
+  background: #e8f7fd;
+  color: #0087bd;
+  font: inherit;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btf-status { white-space: nowrap; }
+.btf-link {
+  border: none;
+  background: none;
+  color: #00aeec;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.btf-picker {
+  width: 240px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e3e5e7;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  color: #18191c;
+}
+.btf-picker-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.btf-picker-list { display: flex; flex-direction: column; gap: 6px; }
+.btf-user-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid #e3e5e7;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.btf-user-btn:hover { border-color: #00aeec; background: #f0fbff; }
+.btf-user-btn.is-current { border-color: #00aeec; }
+.btf-user-name { font-size: 14px; font-weight: 600; }
+.btf-user-sub { color: #9499a0; font-size: 12px; }
+.btf-picker .btf-link { margin-top: 8px; }
+.btf-picker-tip { margin-top: 8px; color: #9499a0; font-size: 11px; }
+
+/* 只在 B 站首页去掉轮播图和 logo 下方的栏目区。
+   右上角账户区 .right-entry 不在这些选择器里，不受影响。 */
+html.btf-home .recommended-container_floor-aside .container > .recommended-swipe,
+html.btf-home .bili-header .bili-header__channel,
+html.btf-home .header-channel {
+  display: none !important;
+}
+
+/* 首页过滤开启时（html.btf-filtering）：
+   1. 网格里的卡片默认先藏，判定符合的才加 btf-keep 显示，避免新加载的卡片先闪出来；
+   2. 底部视频骨架、load-more-anchor、分区骨架一律透明：元素仍占位、仍能触发加载，但看不到灰色块。 */
+html.btf-filtering .recommended-container_floor-aside .container > :is(.feed-card, .bili-feed-card, .floor-single-card):not(.btf-keep) {
+  display: none !important;
+}
+html.btf-filtering .recommended-container_floor-aside .container > .bili-video-card,
+html.btf-filtering .recommended-container_floor-aside .container > .load-more-anchor,
+html.btf-filtering .recommended-container_floor-aside .container > .floor-single-card:has(.floor-skeleton) {
+  opacity: 0 !important;
+}
+
+/* 搜索框灰色占位字：B 站全站生效（首页、热门、专栏、播放页等）。
+   只把 placeholder 变透明，搜索框、搜索图标和用户自己输入的字都保留。 */
+.nav-search-input::placeholder {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+.nav-search-input::-webkit-input-placeholder {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* 首页去掉轮播和栏目后，第一行推荐视频上方留白。只在首页生效。 */
+html.btf-home .recommended-container_floor-aside .container {
+  padding-top: 20px !important;
+}
+
+/* 小红书 / 抖音：过滤开启时，未判定为保留的卡片先藏，避免闪现 */
+html.btf-filtering-xhs section.note-item:not(.btf-keep),
+html.btf-filtering-xhs .note-item:not(.btf-keep) {
+  display: none !important;
+}
+/* 抖音精选：btf-keep 加在网格项 .discover-video-card-item 上。
+   内层 .waterfall-videoCardContainer 自己没有 btf-keep，不能按它自己有没有 btf-keep 来藏，
+   否则保留的卡片里层也会被藏掉（画面全黑）。内层只在外层没保留时才藏。 */
+html.btf-filtering-dy .discover-video-card-item:not(.btf-keep) {
+  display: none !important;
+}
+html.btf-filtering-dy .discover-video-card-item:not(.btf-keep) .waterfall-videoCardContainer,
+html.btf-filtering-dy .waterfall-videoCardContainer:not(.btf-keep):not(.discover-video-card-item *) {
+  display: none !important;
+}

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "主题过滤",
+  "version": "1.1.0",
+  "description": "输入主题词，在 B 站首页、小红书发现页、抖音精选页里只留下匹配的推荐卡片。家里多人可各自保存主题词。B 站全站去掉搜索框灰色占位字。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.bilibili.com/*",
+    "https://www.xiaohongshu.com/*",
+    "https://www.douyin.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "主题过滤",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://www.xiaohongshu.com/*",
+        "https://www.douyin.com/*"
+      ],
+      "js": ["store.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

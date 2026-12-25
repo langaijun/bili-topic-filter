@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>主题过滤</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hd">
+    <div class="hd-title">主题过滤</div>
+    <div class="current" id="currentBox">
+      <span class="current-label">当前用户</span>
+      <span class="current-name" id="currentName">未选择</span>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-title">家人</div>
+    <div id="userList" class="user-list"></div>
+    <form id="addUserForm" class="row">
+      <input id="newUserName" type="text" maxlength="12" placeholder="新家人的名字，如：妈妈" autocomplete="off">
+      <button type="submit" class="btn primary">新建用户</button>
+    </form>
+  </section>
+
+  <section class="sec" id="kwSection">
+    <div class="sec-head">
+      <div class="sec-title"><span id="kwOwner">当前用户</span>的主题词</div>
+      <label class="switch">
+        <input type="checkbox" id="enabledToggle">
+        <span>开启过滤</span>
+      </label>
+    </div>
+    <form id="addKwForm" class="row">
+      <input id="newKw" type="text" maxlength="30" placeholder="输入主题词，如：英语" autocomplete="off">
+      <button type="submit" class="btn primary">添加</button>
+    </form>
+    <ul id="kwList" class="kw-list"></ul>
+    <div class="hint">标题、作者或标签里含有任一个主题词的卡片会保留，其余隐藏。适用于 B 站首页、小红书发现页、抖音精选页。不区分大小写。</div>
+  </section>
+
+  <section class="sec" id="backupSection">
+    <div class="sec-title">备份</div>
+    <div class="row">
+      <button type="button" class="btn" id="exportBtn">导出用户和主题词</button>
+      <button type="button" class="btn" id="importBtn">导入</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="import-confirm" id="importConfirm" hidden>
+      <div id="importConfirmText"></div>
+      <div class="row">
+        <button type="button" class="btn primary" id="importReplace">替换</button>
+        <button type="button" class="btn" id="importCancel">取消</button>
+      </div>
+    </div>
+    <div class="msg" id="backupMsg" hidden></div>
+    <div class="hint">导出：把全部用户、每人的主题词和过滤开关、当前用户存成一个文件。导入：读取这种文件恢复。文件只在本机，不上传。</div>
+  </section>
+
+  <footer class="ft">只在页面上隐藏卡片，不改变各站推送的内容。设置只存在本机浏览器，三站共用同一套用户和主题词。</footer>
+  <script src="store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
